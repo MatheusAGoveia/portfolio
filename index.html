@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Título, descrição e cores vêm de js/content.js -->
+    <title>Portfólio</title>
+    <meta name="description" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23FF3B1E'/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/components.css" />
+
+    <!-- Bibliotecas de animação (versões fixas). -->
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+          "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/",
+          "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.mjs"
+        }
+      }
+    </script>
+    <script>
+      // Aplica o tema salvo antes da pintura (evita "piscar" no carregamento).
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch (error) {
+        /* armazenamento indisponível: segue no tema padrão */
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" data-loader aria-hidden="true">
+      <p class="loader__name" data-loader-name></p>
+      <p class="loader__count" data-loader-count>000</p>
+      <p class="loader__status mono" data-loader-status></p>
+      <span class="loader__progress"><span data-loader-progress></span></span>
+    </div>
+
+    <header class="header" data-header></header>
+    <div class="menu" id="site-menu" data-menu role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+
+    <main class="main" data-main></main>
+
+    <div class="case" data-case role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+      <div class="case__scroller" data-case-scroller data-lenis-prevent>
+        <div class="case__cover" data-case-cover></div>
+        <div class="case__body">
+          <p class="case__index mono" data-case-index></p>
+          <h2 class="case__title" id="case-title" data-case-title></h2>
+          <dl class="case__meta" data-case-meta></dl>
+          <p class="case__lead" data-case-lead></p>
+          <p class="case__desc" data-case-desc></p>
+          <ul class="chips" data-case-tags></ul>
+          <a class="pill pill--solid case__link" data-case-link target="_blank" rel="noopener noreferrer"></a>
+          <div class="case__gallery" data-case-gallery></div>
+        </div>
+        <button class="case__next" type="button" data-case-next>
+          <span class="mono" data-case-next-label></span>
+          <strong data-case-next-title></strong>
+        </button>
+      </div>
+      <button class="pill case__close" type="button" data-case-close></button>
+    </div>
+
+    <div class="curtain" data-curtain aria-hidden="true"><span class="curtain__label" data-curtain-label></span></div>
+    <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
+    <div class="toast mono" data-toast role="status" aria-live="polite"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <noscript><p class="noscript">Este portfólio precisa de JavaScript para exibir o conteúdo.</p></noscript>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

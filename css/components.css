@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Componentes sobrepostos (estudo de caso, menu) + responsivo
+   ========================================================================== */
+
+/* --- Estudo de caso ------------------------------------------------------------ */
+
+.case {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+}
+
+.case[hidden] {
+  display: none;
+}
+
+.case__scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  scrollbar-width: thin;
+}
+
+/* Elemento de origem "levantado" enquanto a capa voa (vence o estilo inline da roda). */
+[data-lifted='true'] {
+  visibility: hidden !important;
+}
+
+/* Durante a transição de elemento compartilhado: página visível atrás, capa real oculta. */
+.case.is-flipping .case__scroller {
+  background-color: transparent;
+}
+
+.case.is-flipping .case__cover,
+.case.is-flipping .case__close {
+  visibility: hidden;
+}
+
+.case-flip {
+  position: fixed;
+  z-index: 6500;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+}
+
+.case-flip[hidden] {
+  display: none;
+}
+
+.case-flip .poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case__cover {
+  position: relative;
+  height: 80svh;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: var(--ink);
+}
+
+.case__cover .poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case__body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px var(--gutter);
+  padding: 8vh var(--gutter) 14vh;
+}
+
+.case__index {
+  grid-column: 1 / -1;
+}
+
+.case__title {
+  grid-column: 1 / -1;
+  font: 800 clamp(64px, 13vw, 240px) / 0.84 var(--font-display);
+  font-variation-settings: 'wdth' 118;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.case__meta {
+  grid-column: 1 / 5;
+  grid-row: 3 / span 4; /* ocupa as linhas do resumo, descrição, tags e link */
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  margin-top: 4vh;
+}
+
+.case__meta div {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.case__meta dt {
+  font: 400 11px var(--font-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case__meta dd {
+  margin-top: 6px;
+  font: 500 18px var(--font-display);
+}
+
+.case__lead {
+  grid-column: 6 / -1;
+  margin-top: 4vh;
+  font: 400 clamp(28px, 3vw, 52px) / 1.04 var(--font-serif);
+}
+
+.case__desc {
+  grid-column: 6 / 12;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.case__body .chips {
+  grid-column: 6 / -1;
+}
+
+.case__link {
+  grid-column: 6 / -1;
+  justify-self: start;
+}
+
+.case__link[hidden] {
+  display: none;
+}
+
+.case__gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 8vh;
+}
+
+.case__shot {
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 5;
+}
+
+.case__shot--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 8;
+}
+
+.case__shot .poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case__next {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  padding: 14vh var(--gutter) 16vh;
+  background: var(--accent);
+  color: var(--ink);
+  text-align: left;
+}
+
+.case__next strong {
+  font: 800 clamp(64px, 12vw, 230px) / 0.85 var(--font-display);
+  font-variation-settings: 'wdth' 118;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.case__next:hover strong {
+  transform: translateX(2vw);
+}
+
+.case__close {
+  position: fixed;
+  top: calc(var(--gutter) + 8px);
+  right: var(--gutter);
+  z-index: 2;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* --- Menu em tela cheia -------------------------------------------------------- */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5500;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: var(--gutter);
+}
+
+.menu__close {
+  justify-self: end;
+}
+
+.menu__links {
+  align-self: center;
+  display: grid;
+  gap: 1vh;
+}
+
+.menu__links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font: 800 clamp(52px, 11vw, 150px) / 0.92 var(--font-display);
+  font-variation-settings: 'wdth' 80;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.menu__footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* --- Sem animações (bibliotecas não carregaram) ------------------------------------ */
+
+.no-motion .work__stage {
+  height: auto;
+  padding: 16vh var(--gutter) 10vh;
+}
+
+.no-motion :is(.work__head, .work__info, .wheel) {
+  position: static;
+}
+
+.no-motion .wheel {
+  display: flex;
+  gap: 16px;
+  margin-top: 6vh;
+  overflow-x: auto;
+}
+
+.no-motion .wcard {
+  position: relative;
+  inset: auto;
+  flex: none;
+  margin: 0;
+}
+
+.no-motion .header__menu {
+  display: none;
+}
+
+/* --- Responsivo ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 64px;
+  }
+
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .header__nav,
+  .header__clock {
+    display: none;
+  }
+
+  .header__menu {
+    display: inline-flex;
+  }
+
+  .hero__name,
+  .hero__layer--outline {
+    top: 40%;
+    font-size: 16vw;
+  }
+
+  .hero__portrait {
+    height: 56%;
+  }
+
+  /* O texto se inverte sobre o retrato (claro no casaco, escuro no papel). */
+  .hero__footer {
+    --fg: #fff;
+    --bg: #000;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+
+  .hero__greeting {
+    top: 22%;
+  }
+
+  .hero__intro {
+    display: none;
+  }
+
+  .badge {
+    width: 92px;
+    height: 92px;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .work__info {
+    top: 16svh;
+  }
+
+  .index__row {
+    grid-template-columns: 56px minmax(0, 1fr) 24px;
+  }
+
+  .index__client,
+  .index__type {
+    display: none;
+  }
+
+  .service__bottom,
+  .about,
+  .contact__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about__visual {
+    max-width: 520px;
+  }
+
+  .case__meta,
+  .case__lead,
+  .case__desc,
+  .case__body .chips,
+  .case__link {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .case__gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__aside {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .manifesto__text {
+    text-indent: 0;
+  }
+}

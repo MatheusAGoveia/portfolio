@@ -1,0 +1,13 @@
+# Versão anterior (3D) — fica só no computador
+_versao-3d/
+
+# Configuração local do Claude Code
+.claude/
+
+# Dependências e arquivos de sistema
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
