@@ -15,11 +15,13 @@ function indexSection(c) {
   const rows = items
     .map((item, i) => {
       const projectIndex = projectIndexByTitle(c, item.title);
-      const interactive = projectIndex >= 0;
-      const tag = interactive ? 'button' : 'div';
-      const attrs = interactive
+      const hasCase = projectIndex >= 0;
+      const url = hasCase ? '' : safeUrl(item.link);
+      const tag = hasCase ? 'button' : url ? 'a' : 'div';
+      const interactive = hasCase || Boolean(url);
+      const attrs = hasCase
         ? `type="button" data-open-project="${projectIndex}" data-cursor="${esc(c.ui?.view)}"`
-        : '';
+        : url ? `href="${esc(url)}" target="_blank" rel="noopener noreferrer"` : '';
       return `<li class="index__item" data-preview="${i}">
         <${tag} class="index__row${interactive ? ' is-link' : ''}" ${attrs}>
           <span class="index__year mono">${esc(item.year)}</span>
@@ -82,13 +84,15 @@ function marqueeSection(c) {
 function aboutSection(c) {
   const about = c.about ?? {};
   const portrait = safeUrl(c.profile?.portrait);
+  const clients = list(about.clients);
   const stats = list(about.stats)
-    .map(
-      (stat) => `<li class="stat" data-reveal="line">
+    .map((stat) => {
+      const value = Number(stat.value) || 0;
+      return `<li class="stat" data-reveal="line">
         <span class="stat__label">${esc(stat.label)}</span>
-        <span class="stat__value"><b data-count="${Number(stat.value) || 0}">0</b>${esc(stat.suffix)}</span>
-      </li>`,
-    )
+        <span class="stat__value"><b data-count="${value}">${value}</b>${esc(stat.suffix)}</span>
+      </li>`;
+    })
     .join('');
   return `<section class="about" id="about" data-section="about">
     <div class="about__visual">
@@ -100,16 +104,16 @@ function aboutSection(c) {
       <h2 class="about__title" data-split>${inlineHtml(about.title)}</h2>
       ${list(about.paragraphs).map((text) => `<p class="about__text" data-reveal="fade">${esc(text)}</p>`).join('')}
       <ul class="stats">${stats}</ul>
-      <p class="about__clients mono" data-reveal="fade">${list(about.clients).map(esc).join(' <span>✦</span> ')}</p>
+      ${clients.length ? `<p class="about__clients mono" data-reveal="fade">${clients.map(esc).join(' <span>✦</span> ')}</p>` : ''}
     </div>
   </section>`;
 }
 
-function socialLinks(c) {
+function socialLinks(c, primaryUrl = '') {
   return list(c.contact?.socials)
     .map((social) => {
       const url = safeUrl(social.url);
-      return url
+      return url && url !== primaryUrl
         ? `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-magnetic>${roll(social.label)} <span aria-hidden="true">↗</span></a></li>`
         : '';
     })
@@ -119,19 +123,22 @@ function socialLinks(c) {
 function contactSection(c) {
   const contact = c.contact ?? {};
   const ui = c.ui ?? {};
-  const email = String(contact.email ?? '');
+  const email = String(contact.email ?? '').trim();
+  const ctaUrl = safeUrl(contact.ctaUrl);
+  const ctaHref = ctaUrl || (email ? `mailto:${encodeURI(email)}` : '');
+  const external = ctaUrl ? ' target="_blank" rel="noopener noreferrer"' : '';
   const phoneHref = contact.phone ? safeUrl(`tel:${String(contact.phone).replace(/[^\d+]/g, '')}`) : '';
   const year = new Date().getFullYear();
   return `<section class="contact" id="contact" data-section="contact">
     ${sectionLabel(6, contact.label)}
     <h2 class="contact__title" data-split>${inlineHtml(contact.title)}</h2>
     <div class="contact__actions">
-      <a class="contact__cta" href="mailto:${esc(encodeURI(email))}" data-magnetic="0.45" data-cursor="${esc(ui.open)}">
+      ${ctaHref ? `<a class="contact__cta" href="${esc(ctaHref)}"${external} data-magnetic="0.45" data-cursor="${esc(ui.open)}">
         <span>${esc(contact.cta)}</span>
-      </a>
+      </a>` : ''}
       <div class="contact__details">
-        <button class="contact__email" type="button" data-copy="${esc(email)}" data-cursor="${esc(ui.copy)}">${roll(email)}</button>
-        <ul class="contact__socials">${socialLinks(c)}</ul>
+        ${email ? `<button class="contact__email" type="button" data-copy="${esc(email)}" data-cursor="${esc(ui.copy)}">${roll(email)}</button>` : ''}
+        <ul class="contact__socials">${socialLinks(c, ctaUrl)}</ul>
         <p class="contact__info mono">
           ${phoneHref ? `<a href="${esc(phoneHref)}">${esc(contact.phone)}</a> · ` : ''}${esc(c.profile?.location)} · <span data-clock>--:--</span>
         </p>
@@ -150,6 +157,7 @@ function contactSection(c) {
 /** Menu em tela cheia (celular e atalho no desktop). */
 export function renderMenu(c) {
   const ui = c.ui ?? {};
+  const email = String(c.contact?.email ?? '').trim();
   const links = [
     ['work', ui.nav?.work],
     ['index', c.archive?.label],
@@ -162,7 +170,7 @@ export function renderMenu(c) {
     <button class="pill menu__close" type="button" data-menu-close>${esc(ui.close)} ✕</button>
     <nav aria-label="Menu"><ul class="menu__links">${links}</ul></nav>
     <div class="menu__footer mono">
-      <a href="mailto:${esc(encodeURI(String(c.contact?.email ?? '')))}">${esc(c.contact?.email)}</a>
+      ${email ? `<a href="mailto:${esc(encodeURI(email))}">${esc(email)}</a>` : ''}
       <ul>${socialLinks(c)}</ul>
     </div>
   </div>`;

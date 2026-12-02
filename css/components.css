@@ -131,11 +131,14 @@
   grid-column: 6 / -1;
 }
 
-.case__link {
+.case__links {
   grid-column: 6 / -1;
-  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
+.case__links[hidden],
 .case__link[hidden] {
   display: none;
 }
@@ -301,12 +304,11 @@
 
   .hero__name,
   .hero__layer--outline {
-    top: 40%;
-    font-size: 16vw;
+    top: 32%;
   }
 
   .hero__portrait {
-    height: 56%;
+    height: 70%;
   }
 
   /* O texto se inverte sobre o retrato (claro no casaco, escuro no papel). */
@@ -361,7 +363,7 @@
   .case__lead,
   .case__desc,
   .case__body .chips,
-  .case__link {
+  .case__links {
     grid-column: 1 / -1;
     grid-row: auto;
   }

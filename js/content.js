@@ -1,223 +1,209 @@
-/**
- * ============================================================================
- *  CONTEÚDO DO PORTFÓLIO — edite apenas este arquivo
- * ============================================================================
- *  Tudo o que aparece no site vem daqui. Troque os valores entre aspas e salve.
- *
- *  Marcações especiais nos textos longos:
- *    *palavra*    → fica em itálico serifado (destaque elegante)
- *    [poster:2]   → miniatura do projeto nº 2 no meio da frase (começa em 0)
- *
- *  Imagens: deixe '' para usar a arte gerada automaticamente, ou coloque o
- *  caminho de um arquivo, ex.: 'assets/projetos/aurora.jpg'.
- * ============================================================================
- */
+/** Conteúdo editável do portfólio. Use *texto* para itálico e [poster:0] para uma miniatura no manifesto. */
+const linkedin = 'https://www.linkedin.com/in/matheus-agoveia/';
+const github = 'https://github.com/MatheusAGoveia';
+const devgroupx = 'https://pt.linkedin.com/posts/devgroupx_devgroupx-programa%C3%A7%C3%A3o-projetos-activity-7517652669268733952-8wt4';
+
+const projects = [
+  {
+    title: 'Street Doces',
+    year: 2026,
+    category: 'E-commerce',
+    tags: ['React', 'TypeScript', 'PostgreSQL', 'GSAP'],
+    summary: 'Loja de doces com catálogo, carrinho e acompanhamento de pedidos.',
+    description:
+      'A loja recebe pedidos para retirada ou entrega. O painel de gestão reúne pedidos, produtos, estoque, produção e encomendas, e permite que a equipe acompanhe cada pedido da entrada à entrega.',
+    role: 'Desenvolvimento da loja e do painel',
+    link: 'https://street-doces-pag.vercel.app/',
+    source: `${github}/StreetDocesPag`,
+    poster: 'stripes',
+  },
+  {
+    title: 'DocGov',
+    year: 2026,
+    category: 'Gestão documental',
+    tags: ['PHP', 'PostgreSQL', 'Active Directory'],
+    summary: 'Portal interno para organizar procedimentos e documentos de trabalho.',
+    description:
+      'Desenvolvi o portal para reunir orientações que estavam dispersas entre as equipes. O sistema oferece permissões por usuário ou equipe, autenticação pelo Active Directory e um fluxo de revisão antes de publicar documentos.',
+    role: 'Desenvolvimento da aplicação',
+    poster: 'grid',
+  },
+  {
+    title: 'ADManagement',
+    year: 2026,
+    category: 'Automação de TI',
+    tags: ['PHP', 'GLPI', 'FormManager', 'LDAPS'],
+    summary: 'Plugin que integra chamados do GLPI a rotinas de contas no Active Directory.',
+    description:
+      'A ferramenta reúne as solicitações do FormManager para o técnico revisar e confirmar operações como renovação e bloqueio de contas. O plugin usa LDAPS para a integração e registra as operações realizadas.',
+    role: 'Desenvolvimento do plugin',
+    link: `${github}/admanagement`,
+    linkLabel: 'Ver código no GitHub',
+    poster: 'type',
+  },
+  {
+    title: 'DevGroupX',
+    year: 2026,
+    category: 'Comunidade de programação',
+    tags: ['Programação', 'Colaboração', 'Projetos em equipe'],
+    summary: 'Comunidade de estudos em programação com uma plataforma própria de inscrição.',
+    description:
+      'Fundei a comunidade para que estudantes aprendam a programar construindo projetos em equipe. Também desenvolvi a plataforma de inscrição, com perfis, acompanhamento de candidaturas e um painel administrativo.',
+    role: 'Fundador e desenvolvedor da plataforma',
+    link: devgroupx,
+    linkLabel: 'Conhecer o DevGroupX no LinkedIn',
+    poster: 'orbit',
+  },
+  {
+    title: 'EcoColeta',
+    year: 2025,
+    category: 'Projeto acadêmico',
+    tags: ['JavaScript', 'Node.js', 'Geolocalização'],
+    summary: 'Plataforma web para encontrar ecopontos e incentivar a reciclagem.',
+    description:
+      'Desenvolvido em equipe no Trabalho Interdisciplinar de Aplicações Web da PUC Minas, o projeto reúne um mapa interativo de pontos de coleta e recursos de educação ambiental. O EcoColeta ficou em primeiro lugar na premiação dos trabalhos da disciplina no primeiro semestre de 2025.',
+    role: 'Desenvolvimento web em equipe',
+    link: `${github}/2025-1-p1-tiaw-ecocoleta`,
+    linkLabel: 'Ver código no GitHub',
+    poster: 'eye',
+  },
+  {
+    title: 'Barbearia Oliveira',
+    year: 2026,
+    category: 'Landing page',
+    tags: ['Web', 'Responsividade', 'Agendamento'],
+    summary: 'Site da barbearia do Cleidson em Mateus Leme, MG.',
+    description:
+      'O site apresenta os serviços e o trabalho da barbearia, com acesso direto ao agendamento. A página se adapta a telas de celular e desktop.',
+    role: 'Desenvolvimento do site',
+    link: 'https://cleidson-barbeiro.vercel.app/',
+    poster: 'type',
+  },
+  {
+    title: 'Traço',
+    year: 2026,
+    category: 'Aplicação web 3D',
+    tags: ['JavaScript', 'Three.js', 'WebGL'],
+    summary: 'Editor no navegador para desenhar móveis e planejar sua disposição em um ambiente.',
+    description:
+      'O editor permite definir medidas, posição e rotação de peças, alternar entre vistas 2D e acompanhar o resultado em 3D. Os projetos podem ser salvos em JSON e a lista de peças pode ser exportada em CSV.',
+    role: 'Desenvolvimento web',
+    link: 'https://traco-snowy.vercel.app/',
+    source: `${github}/traco`,
+    poster: 'block',
+  },
+  {
+    title: 'Viks Man',
+    year: 2026,
+    category: 'Aplicativo de agendamento',
+    tags: ['React Native', 'Expo', 'Supabase'],
+    summary: 'MVP de agendamento para barbearia, com versões para web e celular.',
+    description:
+      'O aplicativo reúne catálogo de serviços, escolha do profissional e consulta de horários. A recepção tem um painel para acompanhar reservas, organizar encaixes e bloquear horários.',
+    role: 'Desenvolvimento do aplicativo',
+    link: 'https://viks-man-aplicativo.vercel.app/',
+    source: `${github}/viksManApp`,
+    poster: 'eye',
+  },
+];
+
 export const CONTENT = {
   meta: {
-    title: 'Seu Nome — Designer & Desenvolvedor Criativo',
-    description: 'Portfólio de Seu Nome: identidade visual, interfaces e experiências digitais com movimento.',
+    title: 'Matheus Goveia | Desenvolvimento de software e automação de TI',
+    description: 'Portfólio de Matheus Augusto Alves Goveia Damião, de Betim, MG. Projetos de desenvolvimento web, integração de sistemas e automação de TI.',
     lang: 'pt-BR',
   },
 
   profile: {
-    name: 'Seu Nome',
-    initials: 'SN',
-    role: 'Designer & Desenvolvedor Criativo',
-    location: 'São Paulo, Brasil',
-    timezone: 'America/Sao_Paulo', // fuso do relógio ao vivo
-    availability: 'Disponível para projetos — 2026',
-    // Foto principal: de preferência PNG com fundo transparente (recortada),
-    // em preto e branco, com a pessoa centralizada. Troque o arquivo abaixo.
-    portrait: 'assets/retrato.svg',
-    portraitAlt: 'Retrato de Seu Nome',
+    name: 'Matheus Goveia',
+    initials: 'MG',
+    role: 'Desenvolvimento de software e automação de TI',
+    location: 'Betim, Minas Gerais',
+    timezone: 'America/Sao_Paulo',
+    portrait: 'assets/retrato-matheus.png',
+    portraitAlt: 'Retrato de Matheus Goveia em preto e branco, com óculos esportivos',
   },
 
   hero: {
-    kicker: 'Portfólio — Vol. 06',
+    kicker: 'Portfólio',
     greeting: 'Olá, eu sou',
-    badge: 'Portfólio ✦ Design ✦ Código ✦ Movimento ✦ ',
-    intro: 'Crio marcas, interfaces e experiências que se mexem.',
+    badge: 'Portfólio ✦ Projetos ✦ Código ✦ ',
+    intro: 'Crio aplicações web, de lojas online a ferramentas para a rotina de equipes de TI.',
     scrollHint: 'Role',
   },
 
   manifesto: {
-    label: 'Manifesto',
-    text: 'Acredito que um bom projeto *se sente* antes de ser entendido [poster:0]. Desenho identidades, interfaces e movimento para marcas que querem ser *lembradas* [poster:2] — com estratégia, cuidado obsessivo nos detalhes e muita curiosidade.',
+    label: 'Como trabalho',
+    text: 'Gosto de desenvolver software em torno de uma tarefa concreta, como acompanhar um pedido [poster:0] ou encontrar um ecoponto [poster:4]. No DevGroupX, compartilho esse processo com quem está aprendendo a programar.',
   },
 
-  /*
-   * Projetos em destaque (viram as cartas do baralho). Recomendado: 4 a 8.
-   *  poster: estilo da arte gerada → 'orbit' | 'eye' | 'grid' | 'block' | 'stripes' | 'type'
-   *  cover:  imagem própria (substitui a arte gerada). Ex.: 'assets/projetos/aurora.jpg'
-   */
   projects: {
-    label: 'Trabalhos selecionados',
-    items: [
-      {
-        title: 'Aurora',
-        client: 'Empresa Alfa',
-        year: 2026,
-        category: 'Identidade & Site',
-        tags: ['Branding', 'Web', 'Motion'],
-        summary: 'Rebranding completo de uma plataforma de streaming independente.',
-        description:
-          'Nova identidade visual, sistema tipográfico e site institucional com navegação cinética. A marca ganhou uma linguagem de movimento própria aplicada do app às redes sociais.',
-        role: 'Direção de arte, design e front-end',
-        link: 'https://example.com',
-        cover: '',
-        poster: 'orbit',
-      },
-      {
-        title: 'Glaciar',
-        client: 'Marca Beta',
-        year: 2025,
-        category: 'E-commerce',
-        tags: ['UI/UX', 'Shopify', 'GSAP'],
-        summary: 'Loja de moda com navegação editorial e checkout em uma tela.',
-        description:
-          'Experiência de compra pensada como revista: coleções contadas em capítulos, provador de cores e checkout simplificado que aumentou a conversão.',
-        role: 'Design de produto e desenvolvimento',
-        link: 'https://example.com',
-        cover: '',
-        poster: 'eye',
-      },
-      {
-        title: 'Nimbus',
-        client: 'Startup Gama',
-        year: 2025,
-        category: 'Produto digital',
-        tags: ['Design System', 'SaaS'],
-        summary: 'Design system e dashboard para dados em tempo real.',
-        description:
-          'Criação de um design system com mais de 120 componentes e redesenho do painel principal, reduzindo pela metade o tempo das tarefas mais comuns.',
-        role: 'Product design',
-        link: '',
-        cover: '',
-        poster: 'grid',
-      },
-      {
-        title: 'Boreal',
-        client: 'Studio Delta',
-        year: 2024,
-        category: 'Campanha',
-        tags: ['Motion', 'Social', '3D-free'],
-        summary: 'Campanha de lançamento com vídeos curtos e peças animadas.',
-        description:
-          'Roteiro, direção de arte e animação de uma campanha para redes sociais com mais de 2 milhões de visualizações orgânicas na primeira semana.',
-        role: 'Direção criativa e motion',
-        link: 'https://example.com',
-        cover: '',
-        poster: 'block',
-      },
-      {
-        title: 'Polaris',
-        client: 'Instituto Épsilon',
-        year: 2024,
-        category: 'Site institucional',
-        tags: ['Webflow', 'Editorial'],
-        summary: 'Plataforma editorial para um instituto de pesquisa.',
-        description:
-          'Arquitetura de informação, design editorial e site gerenciável sem código, com buscas, filtros e páginas especiais para cada estudo publicado.',
-        role: 'UX, UI e desenvolvimento',
-        link: 'https://example.com',
-        cover: '',
-        poster: 'stripes',
-      },
-      {
-        title: 'Vértice',
-        client: 'Festival Zeta',
-        year: 2023,
-        category: 'Identidade visual',
-        tags: ['Branding', 'Tipografia'],
-        summary: 'Identidade tipográfica para um festival de música e arte.',
-        description:
-          'Sistema visual construído a partir de uma fonte variável que muda conforme o line-up — cartazes, sinalização, ingressos e site gerados a partir das mesmas regras.',
-        role: 'Design de marca',
-        link: '',
-        cover: '',
-        poster: 'type',
-      },
-    ],
+    label: 'Projetos em destaque',
+    items: projects,
   },
 
-  /* Índice completo — lista com prévia que segue o cursor. */
   archive: {
     label: 'Índice',
     items: [
-      { year: 2026, title: 'Aurora', client: 'Empresa Alfa', type: 'Branding' },
-      { year: 2025, title: 'Glaciar', client: 'Marca Beta', type: 'E-commerce' },
-      { year: 2025, title: 'Nimbus', client: 'Startup Gama', type: 'Produto' },
-      { year: 2025, title: 'Atlas Mag', client: 'Editora Ômega', type: 'Editorial' },
-      { year: 2024, title: 'Boreal', client: 'Studio Delta', type: 'Campanha' },
-      { year: 2024, title: 'Polaris', client: 'Instituto Épsilon', type: 'Site' },
-      { year: 2023, title: 'Vértice', client: 'Festival Zeta', type: 'Identidade' },
-      { year: 2023, title: 'Monólito', client: 'Arquitetura Kappa', type: 'Site' },
+      ...projects.map(({ year, title, client, category }) => ({ year, title, client, type: category })),
+      { year: 2026, title: 'BS Barbearia', type: 'Landing page', link: 'https://bs-barbearia-betim.vercel.app/' },
+      { year: 2026, title: 'Pablo de França', type: 'Landing page', link: 'https://pablo-de-franca-barbearia.vercel.app/' },
+      { year: 2026, title: 'CasaFeita', type: 'Aplicativo desktop', link: `${github}/CasaFeita` },
+      { year: 2026, title: 'Estuda Club', type: 'Aplicação web', link: 'https://estudaclub.vercel.app/' },
+      { year: 2026, title: 'Monte sua árvore', type: 'Aplicação educacional', link: 'https://treino-arvores-aed.vercel.app/' },
     ],
   },
 
-  /* Serviços — cartões que se empilham com o scroll. */
   services: {
-    label: 'O que eu faço',
+    label: 'Áreas de atuação',
     items: [
       {
-        title: 'Identidade visual',
-        description: 'Marcas com personalidade: estratégia, logotipo, tipografia, cores e um sistema que funciona em qualquer lugar.',
-        items: ['Estratégia de marca', 'Logotipo & símbolo', 'Sistema tipográfico', 'Guia de marca'],
+        title: 'Sites e landing pages',
+        description: 'Desenvolvo páginas para apresentar serviços, organizar informações e facilitar o contato com clientes.',
+        items: ['HTML e CSS', 'Interfaces responsivas', 'Publicação'],
       },
       {
-        title: 'Design de interfaces',
-        description: 'Sites e produtos digitais claros, bonitos e fáceis de usar — do wireframe ao protótipo navegável.',
-        items: ['UX & arquitetura', 'UI design', 'Design system', 'Protótipos'],
+        title: 'Aplicações web',
+        description: 'Desenvolvo aplicações com formulários, visualização de dados e painéis para acompanhar informações.',
+        items: ['React e Node.js', 'PHP e PostgreSQL', 'Integração com APIs'],
       },
       {
-        title: 'Desenvolvimento criativo',
-        description: 'Código com cuidado artesanal: animações, transições e interações que fazem o site ser lembrado.',
-        items: ['Front-end', 'Animação web', 'Webflow / CMS', 'Performance'],
-      },
-      {
-        title: 'Motion & conteúdo',
-        description: 'Vídeos curtos, peças animadas e campanhas pensadas para redes sociais.',
-        items: ['Motion design', 'Social media', 'Direção de arte', 'Edição'],
+        title: 'Automação e suporte de TI',
+        description: 'Integro sistemas para reduzir tarefas manuais, com experiência em suporte técnico e redes.',
+        items: ['GLPI', 'Active Directory', 'Redes de computadores'],
       },
     ],
   },
 
-  /* Letreiro de habilidades (duas linhas em sentidos opostos). */
-  skills: ['Direção de arte', 'Branding', 'UI/UX', 'Motion', 'Front-end', 'Tipografia', 'Webflow', 'Figma', 'GSAP'],
+  skills: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'PHP', 'PostgreSQL', 'Git', 'GLPI', 'Active Directory'],
 
   about: {
     label: 'Sobre',
-    title: 'Designer de *formação*, desenvolvedor por *curiosidade*.',
+    title: 'Desenvolvimento, *redes* e aprendizado em equipe.',
     paragraphs: [
-      'Há quase uma década ajudo marcas a encontrarem sua voz visual. Comecei no design gráfico, me apaixonei por código e hoje trabalho exatamente na fronteira entre os dois.',
-      'Gosto de projetos com ambição, de times que discutem detalhes e de entregar coisas que fazem as pessoas pararem o scroll.',
+      'Sou Matheus Augusto Alves Goveia Damião, de Betim, MG. Curso Sistemas de Informação na PUC Minas, com conclusão prevista para 2029. Na Prefeitura de Betim, ganhei experiência em redes e desenvolvi ferramentas internas de gestão documental e automação de chamados.',
+      'Fundei o DevGroupX para aprender programação em comunidade. Também cofundei a Axial Tecnologia, onde cuido da parte técnica dos projetos, do planejamento à publicação e à manutenção.',
     ],
     stats: [
-      { value: 9, suffix: '+', label: 'Anos de experiência' },
-      { value: 60, suffix: '+', label: 'Projetos entregues' },
-      { value: 14, suffix: '', label: 'Prêmios e menções' },
-      { value: 3, suffix: '', label: 'Países atendidos' },
+      { value: 1, suffix: 'º', label: 'Lugar do EcoColeta no TIAW da PUC Minas, 2025' },
     ],
-    clients: ['Empresa Alfa', 'Marca Beta', 'Startup Gama', 'Studio Delta', 'Instituto Épsilon', 'Festival Zeta'],
   },
 
   contact: {
     label: 'Contato',
-    title: 'Vamos criar algo *inesquecível*?',
-    email: 'contato@seudominio.com',
-    phone: '+55 (11) 90000-0000', // deixe '' para esconder
-    cta: 'Escreva para mim',
+    title: 'Vamos *conversar*?',
+    email: 'matheusaagd2@gmail.com',
+    cta: 'Fale comigo no LinkedIn',
+    ctaUrl: linkedin,
     socials: [
-      { label: 'Instagram', url: 'https://www.instagram.com/seu-usuario' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/seu-usuario' },
-      { label: 'Behance', url: 'https://www.behance.net/seu-usuario' },
-      { label: 'Dribbble', url: 'https://dribbble.com/seu-usuario' },
+      { label: 'LinkedIn', url: linkedin },
+      { label: 'GitHub', url: github },
+      { label: 'DevGroupX', url: devgroupx },
     ],
   },
 
-  /* Textos da interface. */
   ui: {
-    nav: { work: 'Trabalhos', about: 'Sobre', contact: 'Contato' },
+    nav: { work: 'Projetos', about: 'Sobre', contact: 'Contato' },
     menu: 'Menu',
     close: 'Fechar',
     view: 'Ver',
@@ -226,7 +212,8 @@ export const CONTENT = {
     copy: 'Copiar',
     copied: 'E-mail copiado!',
     viewProject: 'Ver projeto',
-    visit: 'Visitar site',
+    visit: 'Acessar projeto',
+    source: 'Ver código no GitHub',
     next: 'Próximo projeto',
     localTime: 'Hora local',
     themeDark: 'Modo escuro',
@@ -239,7 +226,6 @@ export const CONTENT = {
     backToTop: 'Voltar ao topo',
   },
 
-  /* Cores (hexadecimal). */
   theme: {
     paper: '#E9E7E2',
     ink: '#0E0E0E',

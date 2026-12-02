@@ -65,7 +65,7 @@ function hero(c) {
       <div class="hero__role" data-hero-fade>
         <p>${esc(profile.role)}</p>
         <p class="mono">${esc(profile.location)}</p>
-        <p class="status mono"><i aria-hidden="true"></i>${esc(profile.availability)}</p>
+        ${profile.availability ? `<p class="status mono"><i aria-hidden="true"></i>${esc(profile.availability)}</p>` : ''}
       </div>
       <p class="hero__intro" data-hero-fade>${inlineHtml(hero.intro)}</p>
       <div class="hero__aside" data-hero-fade>

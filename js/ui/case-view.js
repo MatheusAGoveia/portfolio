@@ -51,6 +51,15 @@ function metaItems(project, ui) {
     });
 }
 
+function setProjectLink(element, href, label) {
+  const url = safeUrl(href);
+  element.hidden = !url;
+  element.textContent = `${label} ↗`;
+  if (url) element.href = url;
+  else element.removeAttribute('href');
+  return Boolean(url);
+}
+
 export function createCaseView({ gsap, scroll, content, curtain, getDeck, reduced }) {
   const root = document.querySelector('[data-case]');
   const scroller = root.querySelector('[data-case-scroller]');
@@ -82,11 +91,9 @@ export function createCaseView({ gsap, scroll, content, curtain, getDeck, reduce
     field('tags').replaceChildren(
       ...(project.tags ?? []).map((tag) => Object.assign(document.createElement('li'), { textContent: tag })),
     );
-    const link = field('link');
-    const url = safeUrl(project.link);
-    link.hidden = !url;
-    link.textContent = `${ui.visit} ↗`;
-    if (url) link.href = url;
+    const hasLink = setProjectLink(field('link'), project.link, project.linkLabel ?? ui.visit);
+    const hasSource = setProjectLink(field('source'), project.source, ui.source ?? 'Ver código no GitHub');
+    field('links').hidden = !hasLink && !hasSource;
     cover.innerHTML = projectMedia(project, index, content.theme, { fit: 'meet' });
     field('gallery').innerHTML = galleryHtml(project, index, content.theme);
     field('next-title').textContent = projects[(index + 1) % projects.length].title;

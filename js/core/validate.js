@@ -1,3 +1,5 @@
+import { safeUrl } from './sanitize.js';
+
 /**
  * Validação leve do content.js. Não bloqueia o site: os avisos aparecem no
  * console do navegador (F12) para ajudar quem estiver editando o conteúdo.
@@ -37,7 +39,10 @@ export function validateContent(content) {
   };
 
   check(isFilledString(content.profile?.name), 'profile.name é obrigatório.');
-  check(isFilledString(content.contact?.email), 'contact.email é obrigatório.');
+  check(
+    isFilledString(content.contact?.email) || Boolean(safeUrl(content.contact?.ctaUrl)),
+    'Informe contact.email ou um link válido em contact.ctaUrl.',
+  );
   checkProjects(content.projects?.items, check);
   check(Array.isArray(content.archive?.items), 'archive.items precisa ser uma lista.');
   check(Array.isArray(content.services?.items), 'services.items precisa ser uma lista.');

@@ -6,6 +6,8 @@ _versao-3d/
 
 # Dependências e arquivos de sistema
 node_modules/
+dist/
+.vercel/
 *.log
 .DS_Store
 Thumbs.db

@@ -93,7 +93,7 @@
   top: 48%;
   translate: -50% -50%;
   white-space: nowrap;
-  font: 800 clamp(64px, 16.5vw, 330px) / 0.82 var(--font-display);
+  font: 800 clamp(25px, 9.1vw, 195px) / 0.82 var(--font-display);
   letter-spacing: -0.025em;
   text-transform: uppercase;
 }
@@ -126,7 +126,7 @@
   left: 50%;
   bottom: 0;
   z-index: 3;
-  height: 86%;
+  height: 98%;
   aspect-ratio: 3 / 4;
   translate: -50% 0;
 }
@@ -777,7 +777,7 @@
 .footer__giant {
   margin-bottom: -0.16em;
   white-space: nowrap;
-  font: 900 clamp(60px, 17.5vw, 340px) / 0.86 var(--font-display);
+  font: 900 clamp(26px, 9.7vw, 205px) / 0.86 var(--font-display);
   font-variation-settings: 'wdth' 90;
   letter-spacing: -0.04em;
 }

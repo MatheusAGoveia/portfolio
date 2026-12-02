@@ -5,7 +5,8 @@ elétrico e muitas transições. Sem 3D. Inspirado em referências editoriais
 (retratos em P&B, tipografia gigante, cartas em leque), sem copiar nenhuma.
 
 Feito com HTML + CSS + JavaScript (ES modules), [GSAP](https://gsap.com) e
-[Lenis](https://lenis.darkroom.engineering) via CDN. Sem build, sem dependências.
+[Lenis](https://lenis.darkroom.engineering) via CDN. O desenvolvimento local
+dispensa compilação e instalação de dependências.
 
 ## Rodando
 
@@ -18,8 +19,8 @@ disco não funciona por causa dos módulos JavaScript.)
 
 ## Editando o conteúdo
 
-**Tudo o que aparece no site está em [`js/content.js`](js/content.js).** Troque os
-valores entre aspas e salve.
+**Edite o conteúdo em [`js/content.js`](js/content.js).** Para alterar o título
+ou a descrição, atualize também os metadados em [`index.html`](index.html).
 
 | Bloco        | O que controla                                                          |
 | ------------ | ----------------------------------------------------------------------- |
@@ -95,8 +96,8 @@ npm test
 
 ## Publicando
 
-Site estático: suba a pasta (menos `tests/` e `scripts/`) em Vercel, Netlify,
-GitHub Pages ou Cloudflare Pages.
+O comando `npm run build` reúne os arquivos públicos em `dist/`. A Vercel usa
+esse comando e publica a pasta indicada em `vercel.json`.
 
 ## Acessibilidade e desempenho
 
